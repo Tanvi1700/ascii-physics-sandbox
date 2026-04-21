@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCII Physics Sandbox</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ui-copy">
+  <main class="layout ui-copy">
+    <div class="masthead">
+      <div class="masthead-left">
+        <p class="eyebrow">Interactive Toy</p>
+      </div>
+      <div class="masthead-right">
+        <p class="endpoint">ascii.physics://sandbox</p>
+      </div>
+    </div>
+
+    <section class="content">
+      <aside class="sidebar">
+        <header class="title-block">
+          <h1>Ascii Physics Sandbox</h1>
+        </header>
+
+        <section class="controls">
+          <label class="control" for="gravity">
+            <span class="control-label">Gravity Strength</span>
+            <strong id="gravity-value">0.35</strong>
+          </label>
+          <input id="gravity" type="range" min="0.05" max="1.2" step="0.01" value="0.35">
+        </section>
+
+        <section class="legend-block" aria-label="Character bounciness data">
+          <div class="legend" id="legend" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <section class="stage-column">
+        <div class="copy-block">
+          <p class="intro">
+            Click anywhere inside the terminal-like stage to spawn characters. Every symbol has its own bounce profile,
+            falls with gravity, collides with the walls, and stacks with the rest.
+          </p>
+        </div>
+
+        <div class="stage-header">
+          <div class="stage-label">Click to spawn</div>
+        </div>
+        <section class="sandbox-shell">
+          <pre id="sandbox" class="sandbox" aria-label="ASCII physics sandbox"></pre>
+        </section>
+      </section>
+
+      <div class="stats-panel">
+        <div class="stats" role="status" aria-live="polite">
+          <p class="stats-copy"><strong id="particle-count">0</strong> active chars</p>
+          <button id="clear-button" type="button">Clear Sandbox</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
